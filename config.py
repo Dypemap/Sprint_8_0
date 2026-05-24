@@ -1,0 +1,10 @@
+BASE_URL = "https://qa-stellarburgers.education-services.ru"
+API_URL = f"{BASE_URL}/api"
+
+CONSTRUCTOR_URL = f"{BASE_URL}/"
+FEED_URL = f"{BASE_URL}/feed"
+LOGIN_URL = f"{BASE_URL}/login"
+FORGOT_PASSWORD_URL = f"{BASE_URL}/forgot-password"
+RESET_PASSWORD_URL = f"{BASE_URL}/reset-password"
+PROFILE_URL = f"{BASE_URL}/account/profile"
+ORDER_HISTORY_URL = f"{BASE_URL}/account/order-history"
