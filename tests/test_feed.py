@@ -14,7 +14,7 @@ class TestFeed:
         feed_page.open()
         feed_page.click_first_order()
 
-        assert "/feed/" in driver.current_url
+        assert "/feed/" in feed_page.current_url
         assert feed_page.wait_order_details_popup().is_displayed()
 
     @allure.title("Заказы пользователя отображаются в ленте")

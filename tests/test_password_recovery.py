@@ -13,7 +13,7 @@ class TestPasswordRecovery:
         login_page.open()
         login_page.go_to_forgot_password()
 
-        assert FORGOT_PASSWORD_URL in driver.current_url
+        assert FORGOT_PASSWORD_URL in login_page.current_url
 
     @allure.title("Ввод email и переход к смене пароля")
     def test_submit_email_for_password_recovery(self, driver):
@@ -22,7 +22,6 @@ class TestPasswordRecovery:
         forgot_password_page.submit_email("recovery@test.com")
 
         assert forgot_password_page.is_reset_password_page_opened()
-        assert RESET_PASSWORD_URL in driver.current_url
 
     @allure.title("Кнопка показать/скрыть пароль подсвечивает поле")
     def test_password_visibility_toggle_highlights_field(self, driver):

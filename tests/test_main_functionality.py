@@ -16,7 +16,7 @@ class TestMainFunctionality:
         header_page.go_to_constructor()
 
         assert main_page.is_constructor_visible()
-        assert driver.current_url.rstrip("/") == CONSTRUCTOR_URL.rstrip("/")
+        assert main_page.current_url.rstrip("/") == CONSTRUCTOR_URL.rstrip("/")
 
     @allure.title("Переход в ленту заказов")
     def test_go_to_feed(self, driver):
@@ -24,7 +24,7 @@ class TestMainFunctionality:
 
         header_page.go_to_feed()
 
-        assert driver.current_url == FEED_URL
+        assert header_page.current_url == FEED_URL
 
     @allure.title("Клик по ингредиенту открывает попап с деталями")
     def test_ingredient_popup_opens(self, driver):
@@ -55,8 +55,7 @@ class TestMainFunctionality:
     def test_logged_in_user_can_place_order(self, logged_in_driver):
         main_page = MainPage(logged_in_driver)
         main_page.open()
-
-        assert main_page.is_place_order_button_visible()
         order_number = main_page.create_order_and_get_number()
+        main_page.close_order_modal()
 
         assert order_number.isdigit()

@@ -3,13 +3,10 @@ from selenium import webdriver
 from selenium.webdriver.chrome.options import Options as ChromeOptions
 from selenium.webdriver.chrome.service import Service as ChromeService
 from selenium.webdriver.firefox.options import Options as FirefoxOptions
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.wait import WebDriverWait
 from webdriver_manager.chrome import ChromeDriverManager
 
 from api.stellar_api import StellarApi
 from config import CONSTRUCTOR_URL
-from locators.main_page_locators import MainPageLocators
 from pages.login_page import LoginPage
 from pages.main_page import MainPage
 
@@ -76,8 +73,6 @@ def logged_in_driver(driver, registered_user):
     login_page.open()
     main_page.close_order_modal_if_present()
     login_page.login(registered_user["email"], registered_user["password"])
-    WebDriverWait(driver, 10).until(
-        EC.visibility_of_element_located(MainPageLocators.PLACE_ORDER_BUTTON)
-    )
+    main_page.is_place_order_button_visible()
     main_page.close_order_modal_if_present()
-    yield driver
+    return driver

@@ -24,7 +24,7 @@ class TestPersonalAccount:
         header_page.go_to_personal_account()
         profile_page.go_to_order_history()
 
-        assert ORDER_HISTORY_URL in logged_in_driver.current_url
+        assert ORDER_HISTORY_URL in profile_page.current_url
 
     @allure.title("Выход из аккаунта")
     def test_logout(self, logged_in_driver):
@@ -35,4 +35,4 @@ class TestPersonalAccount:
         profile_page.logout()
 
         assert profile_page.is_logged_out()
-        assert LOGIN_URL in logged_in_driver.current_url
+        assert LOGIN_URL in profile_page.current_url
